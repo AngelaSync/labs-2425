@@ -1,44 +1,64 @@
 <?php
 
-$upload_directory = getcwd() . '/uploads/';
-$relative_path = 'uploads/';
-
-if (!isset($_FILES['audio_file']) || $_FILES['audio_file']['error'] !== UPLOAD_ERR_OK) {
-    echo 'Failed to upload audio file.';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php');
     exit;
 }
+
+if (!isset($_FILES['image_file'])) {
+    echo 'No image file was selected.';
+    exit;
+}
+
+if ($_FILES['image_file']['error'] !== UPLOAD_ERR_OK) {
+    echo 'Upload error: ' . $_FILES['image_file']['error'];
+    exit;
+}
+
+$upload_directory = __DIR__ . '/uploads/';
 
 if (!is_dir($upload_directory)) {
     mkdir($upload_directory, 0777, true);
 }
 
-$file_name = basename($_FILES['audio_file']['name']);
-$uploaded_audio_file = $upload_directory . $file_name;
-$temporary_file = $_FILES['audio_file']['tmp_name'];
+$file_name = basename($_FILES['image_file']['name']);
+$uploaded_image_file = $upload_directory . $file_name;
+$temporary_file = $_FILES['image_file']['tmp_name'];
 
-if (move_uploaded_file($temporary_file, $uploaded_audio_file)) {
+if (move_uploaded_file($temporary_file, $uploaded_image_file)) {
 
-    $audio_url = $relative_path . $file_name;
+    $image_url = 'uploads/' . rawurlencode($file_name);
     ?>
 
     <!DOCTYPE html>
     <html>
     <head>
         <meta charset="utf-8">
-        <title>Uploaded Audio</title>
+        <title>Uploaded Image</title>
+
+        <link
+            rel="stylesheet"
+            href="https://assets.ubuntu.com/v1/vanilla-framework-version-4.15.0.min.css">
     </head>
 
-    <body>
+    <body style="background-color: pink;">
 
-        <h2>Audio Uploaded Successfully!</h2>
+        <div class="u-fixed-width">
 
-        <audio controls>
-            <source
-                src="<?php echo htmlspecialchars($audio_url); ?>"
-                type="audio/mpeg">
+            <h2>Image Uploaded Successfully! 🖼️</h2>
 
-            Your browser does not support the audio element.
-        </audio>
+            <img
+                src="<?php echo htmlspecialchars($image_url); ?>"
+                alt="Uploaded Image"
+                style="max-width: 800px; height: auto;">
+
+            <br><br>
+
+            <a href="index.php">
+                Upload Another Image
+            </a>
+
+        </div>
 
     </body>
     </html>
@@ -46,6 +66,9 @@ if (move_uploaded_file($temporary_file, $uploaded_audio_file)) {
     <?php
 
 } else {
-    echo 'Failed to upload audio file.';
+
+    echo 'Failed to upload image.';
+
 }
+
 ?>

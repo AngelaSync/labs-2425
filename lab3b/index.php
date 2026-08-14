@@ -3,8 +3,14 @@
 <head>
     <meta charset="utf-8">
     <title>IPT10 Laboratory Activity #2</title>
-    <link rel="icon" href="https://phpsandbox.io/assets/img/brand/phpsandbox.png">
-    <link rel="stylesheet" href="https://assets.ubuntu.com/v1/vanilla-framework-version-4.15.0.min.css">
+
+    <link
+        rel="icon"
+        href="https://phpsandbox.io/assets/img/brand/phpsandbox.png">
+
+    <link
+        rel="stylesheet"
+        href="https://assets.ubuntu.com/v1/vanilla-framework-version-4.15.0.min.css">
 </head>
 
 <body style="background-color: pink;">
@@ -25,36 +31,47 @@
 <div class="row--50-50 grid-demo">
 
     <div class="col">
+
         <h4>File Upload</h4>
 
-        <form method="POST" action="uploaded.php" enctype="multipart/form-data">
+        <form
+            method="POST"
+            action="uploaded.php"
+            enctype="multipart/form-data">
 
             <div class="p-card">
-                <h3>Audio File</h3>
+
+                <h3>Image File</h3>
 
                 <p class="p-card__content">
+
                     <input
                         type="file"
-                        name="audio_file"
-                        accept=".mp3"
+                        name="image_file"
+                        accept="image/*"
                         required>
+
                 </p>
+
             </div>
 
             <div>
                 <button type="submit">
-                    Upload Audio
+                    Upload Image
                 </button>
             </div>
 
         </form>
+
     </div>
 
     <div class="col">
+
         <img
             class="p-logo-section__logo"
             src="https://www.auf.edu.ph/home/images/mascot/CCS.png"
             alt="College of Computing Studies">
+
     </div>
 
 </div>
