@@ -41,23 +41,21 @@
 
             <div class="p-card">
 
-                <h3>Image File</h3>
+                <h3>Video File</h3>
 
                 <p class="p-card__content">
-
                     <input
                         type="file"
-                        name="image_file"
-                        accept="image/*"
+                        name="video_file"
+                        accept=".mp4"
                         required>
-
                 </p>
 
             </div>
 
             <div>
                 <button type="submit">
-                    Upload Image
+                    Upload Video
                 </button>
             </div>
 

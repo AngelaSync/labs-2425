@@ -5,13 +5,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-if (!isset($_FILES['image_file'])) {
-    echo 'No image file was selected.';
+if (!isset($_FILES['video_file'])) {
+    echo 'No video file was selected.';
     exit;
 }
 
-if ($_FILES['image_file']['error'] !== UPLOAD_ERR_OK) {
-    echo 'Upload error: ' . $_FILES['image_file']['error'];
+if ($_FILES['video_file']['error'] !== UPLOAD_ERR_OK) {
+    echo 'Upload error: ' . $_FILES['video_file']['error'];
     exit;
 }
 
@@ -21,20 +21,20 @@ if (!is_dir($upload_directory)) {
     mkdir($upload_directory, 0777, true);
 }
 
-$file_name = basename($_FILES['image_file']['name']);
-$uploaded_image_file = $upload_directory . $file_name;
-$temporary_file = $_FILES['image_file']['tmp_name'];
+$file_name = basename($_FILES['video_file']['name']);
+$uploaded_video_file = $upload_directory . $file_name;
+$temporary_file = $_FILES['video_file']['tmp_name'];
 
-if (move_uploaded_file($temporary_file, $uploaded_image_file)) {
+if (move_uploaded_file($temporary_file, $uploaded_video_file)) {
 
-    $image_url = 'uploads/' . rawurlencode($file_name);
+    $video_url = 'uploads/' . rawurlencode($file_name);
     ?>
 
     <!DOCTYPE html>
     <html>
     <head>
         <meta charset="utf-8">
-        <title>Uploaded Image</title>
+        <title>Uploaded Video</title>
 
         <link
             rel="stylesheet"
@@ -45,17 +45,24 @@ if (move_uploaded_file($temporary_file, $uploaded_image_file)) {
 
         <div class="u-fixed-width">
 
-            <h2>Image Uploaded Successfully! 🖼️</h2>
+            <h2>Video Uploaded Successfully! 🎥</h2>
 
-            <img
-                src="<?php echo htmlspecialchars($image_url); ?>"
-                alt="Uploaded Image"
-                style="max-width: 800px; height: auto;">
+            <video
+                width="800"
+                controls>
+
+                <source
+                    src="<?php echo htmlspecialchars($video_url); ?>"
+                    type="video/mp4">
+
+                Your browser does not support the video element.
+
+            </video>
 
             <br><br>
 
             <a href="index.php">
-                Upload Another Image
+                Upload Another Video
             </a>
 
         </div>
@@ -67,7 +74,7 @@ if (move_uploaded_file($temporary_file, $uploaded_image_file)) {
 
 } else {
 
-    echo 'Failed to upload image.';
+    echo 'Failed to upload video.';
 
 }
 
